@@ -1,8 +1,8 @@
 {
   "version": "0.1.3",
   "file": "dist/TALLBMDeconv_0.1.3.tar.gz",
-  "sha256": "f5b1e76aa425d1939950dc00f01750f4843fe72efcd986912071e2a0beda89ac",
-  "bytes": 52574,
+  "sha256": "c5d7864135ecedda49808bdfff438a05cd065e62def97f44aaf9f5936a917cd9",
+  "bytes": 52340,
   "candidate_preserved": true,
-  "change_from_accepted_candidate": "release-label documentation only"
+  "change_from_candidate": "release-label documentation and canonical LF packaging only"
 }
