@@ -6,13 +6,13 @@
 \usage{
 tall_load_reference(
   path = NULL,
-  version = c("default", "benchmark73", "fullAtlas81")
+  version = c("default", "finalAtlas73_20261128", "benchmark73", "fullAtlas81")
 )
 }
 \arguments{
-\item{path}{Reference RDS path; NULL selects the installed default atlas.}
+\item{path}{Reference RDS path; NULL selects a versioned resource directory or installed atlas.}
 
-\item{version}{default, benchmark73 or fullAtlas81.}
+\item{version}{default or finalAtlas73_20261128 selects the final held-out reference. benchmark73 and fullAtlas81 explicitly select legacy resources.}
 }
 \value{
 A validated tall_reference object.

@@ -1,0 +1,3 @@
+sample_id	group	kind	value	lower	upper	measurement_error	denominator_scope	original_denominator	gate_identity
+SYNTHETIC_PATIENT_A	B_total	point	0.02	NA	NA	0.03	modeled_nucleated	all modeled nucleated cells	synthetic B gate
+SYNTHETIC_PATIENT_A	NK	lower	NA	0.01	1	0.03	raw_event_upper_bound_on_modeled_nucleated_count	synthetic raw-event bound	synthetic NK core

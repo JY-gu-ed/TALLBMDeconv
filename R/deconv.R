@@ -57,7 +57,7 @@
 
 #' Run the fixed-reference initial-allocation workflow
 #' @param bulk Genes by patients raw integer count matrix; unique symbols by default.
-#' @param reference A tall_reference; NULL loads the installed full atlas.
+#' @param reference A tall_reference; NULL loads the authorised final held-out atlas resource.
 #' @param flow Optional audited table. Required fields: sample_id, group, kind,
 #'   denominator_scope, original_denominator, gate_identity; value for point,
 #'   lower for lower, lower/upper for interval, and positive measurement_error.

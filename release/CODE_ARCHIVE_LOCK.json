@@ -1,6 +1,7 @@
 {
   "package": "TALLBMDeconv",
-  "version": "0.1.1",
-  "sha256": "ac3ea0c817289ce23b2286afc71cec4b6b9a613b2012e5808d36327cad791243",
-  "unchanged_tested_archive": true
+  "version": "0.1.2",
+  "sha256": "853a11b65620eea69833e17be67fc575cd13aa0646fc0872de3ba81e865d5e61",
+  "previous_release_preserved": "v0.1.1",
+  "tested_archive": false
 }

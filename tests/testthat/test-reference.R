@@ -6,7 +6,7 @@ test_that("custom reference preserves donor identity, names and cell size", {
 })
 test_that("installed resources have distinct reference and validation scope", {
   skip_if(!nzchar(system.file("references","benchmark73.rds",package="TALLBMDeconv")),"Authorised atlas resources absent in public-code distribution")
-  a<-tall_load_reference(version="benchmark73");b<-tall_load_reference()
+  a<-tall_load_reference(version="benchmark73");b<-tall_load_reference(version="fullAtlas81")
   expect_length(a$patients,73);expect_length(b$patients,81)
   expect_false(identical(a$reference_id,b$reference_id));expect_equal(ncol(a$phi),15970)
   expect_match(b$validation_scope,"not.*inherit|not.*independent|no.*independent")

@@ -17,7 +17,7 @@ tall_deconv(
 \arguments{
 \item{bulk}{Genes by patients raw integer count matrix; unique symbols by default.}
 
-\item{reference}{A tall_reference; NULL loads the installed full atlas.}
+\item{reference}{A tall_reference; NULL loads the authorised final held-out atlas resource.}
 
 \item{flow}{Optional audited table. Required fields: sample_id, group, kind,
 denominator_scope, original_denominator, gate_identity; value for point,
