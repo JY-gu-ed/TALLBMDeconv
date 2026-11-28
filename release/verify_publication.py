@@ -6,7 +6,7 @@ for line in (root/'release/INFERENCE_SHA256SUMS.txt').read_text().splitlines():
 for p in root.rglob('*'):
  if not p.is_file() or '.git' in p.parts:continue
  assert p.suffix.lower() not in {'.rds','.rda','.rdata','.fcs','.xlsx','.h5','.h5ad','.bam','.fastq','.npz'},str(p)
-with tarfile.open(root/'dist/TALLBMDeconv_0.1.2.tar.gz') as t:
+with tarfile.open(root/'dist/TALLBMDeconv_0.1.3.tar.gz') as t:
  for m in t.getmembers():
   if m.isfile():
    rel=Path(m.name).relative_to('TALLBMDeconv')

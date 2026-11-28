@@ -1,0 +1,8 @@
+{
+  "package": "TALLBMDeconv",
+  "version": "0.1.2",
+  "sha256": "180fd4ad2ac7664778b4f1c404645f0997a584a7d4a20261c4efa0f8c640804c",
+  "validated_isolated_package_archive": true,
+  "fresh_dependency_restore_acceptance": "see actual CI for this commit",
+  "previous_release_preserved": "v0.1.1"
+}

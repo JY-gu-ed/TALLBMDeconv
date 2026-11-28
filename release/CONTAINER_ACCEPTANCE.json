@@ -1,21 +1,27 @@
 {
-  "version": "0.1.2",
-  "status": "PASS_ISOLATED_PACKAGE_INSTALL_EXAMPLES_AND_FULL_CHECK",
-  "environment": "pinned Linux R4.5.2 container; new package library; previously locked dependencies mounted read-only",
+  "version": "0.1.3 candidate",
+  "status": "PASS_THREE_MODULES_PINNED_LINUX_PACKAGE_CHECK",
+  "R": "4.5.2",
+  "BayesPrism": "2.2.3",
   "R_CMD_check": {
     "errors": 0,
     "warnings": 0,
-    "notes": 2
+    "notes": 1
   },
   "testthat": {
-    "pass": 86,
+    "pass": 124,
     "fail": 0,
     "condition_warnings": 0,
     "skip": 1,
-    "native_stack_diagnostic_messages": 4
+    "native_stack_diagnostics_retained": 4
   },
-  "full_vignette_build": true,
-  "current_clean_dependency_restore": "pending actual GitHub CI",
-  "patient_data_or_reference_in_code_release": false,
-  "known_upstream_stack_diagnostics_fixed": false
+  "default_reference_loaded": true,
+  "custom_reference_example": true,
+  "calibration_and_separate_assessment": true,
+  "flow_null_supplied_disabled_reenabled": true,
+  "partial_and_empty_flow_regression": true,
+  "automatic_optimizer": false,
+  "new125_fits": 0,
+  "new_public_release": false,
+  "dependency_scope": "pinned Linux container with read-only previously locked dependencies; candidate installed in a new library; no new GitHub CI run is claimed"
 }

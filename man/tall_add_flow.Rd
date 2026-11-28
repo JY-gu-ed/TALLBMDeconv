@@ -4,7 +4,7 @@
 \alias{tall_add_flow}
 \title{Refit a result with typed flow observations}
 \usage{
-tall_add_flow(result, flow, out_dir = tempfile("TALL_flow_"))
+tall_add_flow(result, flow, out_dir = tempfile("TALL_flow_"), config = list())
 }
 \arguments{
 \item{result}{A tall_result with retained counts and reference.}
@@ -12,6 +12,8 @@ tall_add_flow(result, flow, out_dir = tempfile("TALL_flow_"))
 \item{flow}{Audited observation table accepted by tall_deconv.}
 
 \item{out_dir}{New output directory; existing results are never overwritten.}
+
+\item{config}{Optional named overrides of the parent sampler configuration. Set flow_strength=1 explicitly to enable observations after a disabled-flow fit.}
 }
 \value{
 A new tall_result from a genuine constrained fit.

@@ -26,11 +26,11 @@ for(i in seq_len(nrow(lock))){
 }
 bp<-jsonlite::fromJSON('release/BAYESPRISM_SOURCE_LOCK.json')
 get_source(bp$url,'BayesPrism_source.tar.gz',bp$source_archive_sha256)
-code<-jsonlite::fromJSON('release/CODE_ARCHIVE_LOCK.json');stopifnot(hash('TALLBMDeconv_0.1.2.tar.gz')==code$sha256)
+code<-jsonlite::fromJSON('release/CODE_ARCHIVE_LOCK.json');stopifnot(hash('TALLBMDeconv_0.1.3.tar.gz')==code$sha256)
 if(!verify_only){
  dir.create('bp_source');untar('BayesPrism_source.tar.gz',exdir='bp_source');p<-file.path(list.files('bp_source',full.names=TRUE),'BayesPrism');stopifnot(length(p)==1)
  stopifnot(system2(file.path(R.home('bin'),'R'),c('CMD','INSTALL','-l','/work/R_library',shQuote(p)))==0)
- stopifnot(system2(file.path(R.home('bin'),'R'),c('CMD','INSTALL','-l','/work/R_library','TALLBMDeconv_0.1.2.tar.gz'))==0)
+ stopifnot(system2(file.path(R.home('bin'),'R'),c('CMD','INSTALL','-l','/work/R_library','TALLBMDeconv_0.1.3.tar.gz'))==0)
  actual<-vapply(lock$Package,function(p)as.character(packageVersion(p)),character(1))
  expected<-as.character(package_version(lock$Version))
  matched<-unname(actual)==expected

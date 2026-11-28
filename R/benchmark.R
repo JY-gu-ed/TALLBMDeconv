@@ -59,7 +59,7 @@
   }
   # Version0.1.0 could label zero-strength observations as used. Correct the
   # interpretation in memory, retaining the immutable historical files.
-  if(!is.null(f)&&!is.null(r$config$flow_strength)&&r$config$flow_strength==0)f$used<-FALSE
+  if(!is.null(f)&&!is.null(r$config$flow_strength)&&r$config$flow_strength==0)f$used<-rep(FALSE,nrow(f))
   f
 }
 .flow_signature <- function(f,p) {

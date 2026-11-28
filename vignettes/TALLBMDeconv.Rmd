@@ -12,9 +12,9 @@ knitr::opts_chunk$set(collapse=TRUE, comment="#>")
 library(TALLBMDeconv)
 ```
 
-The package has three modes: installed atlas, custom reference and patient-level
-paired validation. Flow is optional in each. RNA composition, converted cell
-proxy, and within-group expression answer different questions.
+The workflow has three independent modules: reference selection, paired
+assessment or user-declared calibration, and optional user flow. RNA composition,
+cell proxies and expression are separate outputs.
 
 This small **synthetic software example** is not a clinical performance test.
 
@@ -46,3 +46,32 @@ The current default is the separately authorised finalAtlas73_20261128
 resource used for the final 125-patient delivery. Legacy benchmark73 and
 fullAtlas81 remain explicit selections. See REFERENCE_ACCESS.md for resource
 access; examples/USER_BULK_AND_FLOW.R shows the two separate deployment arms.
+
+
+## User-declared calibration and flow switches
+
+`tall_calibrate` compares a named list of declared configurations and returns
+coverage plus common-patient expression errors. The user selects explicitly,
+then assesses the selected configuration on different paired patients.
+Reference exclusion is separate from development/test splitting.
+
+```{r, eval=FALSE}
+cal <- tall_calibrate(dev_bulk,dev_truth,ref,
+  configs=list(off=list(flow_strength=0),on=list(flow_strength=1)),
+  flow=dev_flow,split="independent",out_dir="new_calibration")
+cfg <- cal$configurations[["on"]]
+tall_benchmark(test_bulk,test_truth,ref,config=cfg,flow=test_flow,
+  split="independent",out_dir="new_assessment")
+```
+
+`tall_add_flow` inherits the parent configuration. Set
+`config=list(flow_strength=1)` to enable flow after a disabled parent. Missing
+observations remain unknown. The installed example covers all three modules:
+
+```{r, eval=FALSE}
+source(system.file("examples","THREE_MODULES_SYNTHETIC.R",package="TALLBMDeconv"))
+```
+
+Chinese and English guides and the user-data template are installed under
+`guides` and `examples`. Template variables are user-supplied inputs; the
+synthetic example is the executable acceptance path.

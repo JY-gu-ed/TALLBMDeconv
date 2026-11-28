@@ -9,3 +9,4 @@
 ^examples$
 ^Dockerfile$
 ^\.gitattributes$
+^CITATION[.]cff$

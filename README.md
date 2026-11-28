@@ -1,73 +1,113 @@
-# TALLBMDeconv
+# TALLBMDeconv: three independent modules
 
-Reference-based paediatric T-ALL bone-marrow bulk RNA-seq deconvolution with
-optional audited flow-cytometry observations and paired single-cell evaluation.
+Version 0.1.3. Published v0.1.2 remains available unchanged.
 
-## What is delivered
+The workflow has three choices: **reference**, **paired assessment/calibration**,
+and **flow input**. The inference engine remains fixed-reference BayesPrism 2.2.3.
 
-1. **An evaluated default workflow:** fixed-reference BayesPrism 2.2.3 initial
-   read allocation, with two chains (40,000 iterations; 20,000 burn-in; thin 4;
-   seeds 123 and 20261110; alpha 1e-8), and no reference updating.
-2. **An optional user-flow mode:** add your own audited point values, lower bounds
-   or intervals during fitting. Missing observations remain unknown. The package
-   does not transfer our patients' flow values to your samples.
-3. **Separate composition and expression outputs:** RNA contribution, cell-scale
-   proxies, within-group CPM, RNA source attribution, low-contribution flags,
-   chain diagnostics and patient-level paired evaluation.
+| Module | Use the evaluated default | Use your own data |
+|---|---|---|
+| 1. Reference | Load the separately authorised default bundle | Load an RDS or build from raw single-cell counts, annotations and donor IDs |
+| 2. Paired anchors | Use default settings without local tuning | Assess with tall_benchmark; compare declared settings with tall_calibrate, choose explicitly, then assess on separate patients |
+| 3. Flow | Run RNA-only with flow=NULL | Supply audited values, lower bounds or intervals; missing groups remain unknown |
 
-The default resource selector is now `finalAtlas73_20261128`, a fixed,
-versioned malignant-total and normal-lineage reference. Explicit legacy selectors
-remain available. Resource access and code installation are separate steps.
+An **anchor** is a patient with matched single-cell and bulk measurements. It is
+not a Seurat integration-anchor object. The choices can be combined: a custom
+reference does not require flow, and a default reference can be evaluated on new
+paired patients.
 
-## Code and reference are separate
-
-The GPL-3 code and examples contain no patient data, FCS or patient-derived atlas.
-The default reference is a separately authorised resource, not a public download.
-See [REFERENCE_ACCESS.md](REFERENCE_ACCESS.md) for access and SHA256 verification.
-Users can also build and evaluate their own reference.
+## 1. Choose a reference
 
 ```r
 loadNamespace("BayesPrism")
 library(TALLBMDeconv)
+# Choose one alternative:
 Sys.setenv(TALLBMDECONV_REFERENCE_DIR="/secure/reference_bundle")
 ref <- tall_load_reference()
-rna_only <- tall_deconv(bulk_raw_counts, ref, out_dir="new_rna_only")
-assisted <- tall_add_flow(rna_only, my_audited_flow, out_dir="new_flow_assisted")
+ref <- tall_load_reference(path="/secure/my_reference.rds")
+ref <- tall_build_reference(scrna_counts, cell_annotations, patient_ids,
+  reference_id="my_reference_v1", save_path="/secure/my_reference.rds")
 ```
 
-`bulk_raw_counts` and `my_audited_flow` are user inputs. Full modeled-gene coverage
-is required; missing genes are not silently filled with zero. Flow fractions are
-0--1, with explicit cell identities, denominator scope and measurement error.
-See `examples/USER_BULK_AND_FLOW.R` and `examples/FLOW_SCHEMA_SYNTHETIC.tsv`.
+`scrna_counts` is genes by cells; annotations contain `cell_id` and `group`;
+donor IDs identify biological patients. See [REFERENCE_ACCESS.md](REFERENCE_ACCESS.md).
+The code contains no patient-derived reference. Each reference retains its own
+provenance and evaluation scope.
 
-## Reproducible examples and tests
+## 2. Choose assessment or calibration
 
-The supported environment is Linux/amd64, R 4.5.2, Bioconductor 3.22 and
-BayesPrism 2.2.3. The Docker image and dependency-source hashes remain pinned.
-Run `docker build --platform linux/amd64 --progress=plain -t tallbmdeconv-code:0.1.2 .`
-or `bash release/run_linux_apptainer.sh /new/empty/workdir`.
-`examples/PUBLIC_EXAMPLE.R` is entirely synthetic and exercises custom references,
-RNA-only, flow-assisted and disabled-flow fits, paired evaluation, extraction and
-QA. Short example chains test functionality, not convergence. See the actual CI
-and release acceptance records for test outcomes; historical v0.1.1 acceptance
-is not evidence that a new source revision has passed.
+**No local paired data:** use `config=list()` and proceed to module 3.
 
-## Evaluation and output interpretation
+**Assessment only:** `tall_benchmark(paired_bulk, paired_truth, ref, ...)` evaluates
+the supplied settings without changing them.
 
-Use `tall_benchmark` with your own matched single-cell and bulk samples to assess
-composition separately from within-group expression. Exclude evaluation patients
-from reference training. Retain a donor-reference-mean comparator and report both
-prediction coverage and expression error. Input flow gates are calibration
-targets, not independent validation. Keep RNA-only and assisted arms separate
-rather than splicing different methods across patients.
+**Development calibration:** compare settings you declare, then select explicitly.
 
-Research evaluation results and controlled cohort outputs are distributed
-separately from this code. Public package tests use synthetic inputs.
+```r
+cal <- tall_calibrate(development_bulk, development_truth, ref,
+  configs=list(without_flow=list(flow_strength=0),with_flow=list(flow_strength=1)),
+  flow=development_flow, split="independent", out_dir="new_calibration")
+cal$composition_comparison
+cal$expression_comparison
+cfg <- cal$configurations[["with_flow"]]  # user decision
+assessment <- tall_benchmark(separate_bulk, separate_truth, ref,
+  flow=separate_flow, config=cfg, split="independent",out_dir="new_assessment")
+```
 
-## Upstream diagnostics and citation
+The reference, genes, patients and seeds are shared across candidates. Expression
+coverage and common-patient errors are reported separately; input gates retain
+their calibration role. The helper generates no search grid and selects no
+winner. Assess a selected configuration on different paired patients.
 
-Load BayesPrism at top level before the example. Historical nested/lazy namespace
-startup can emit native stack-imbalance diagnostics. This startup workaround
-does not claim an upstream memory-safety fix; diagnostics remain visible.
-Cite this package, BayesPrism and any reference data used. See CITATION.cff,
-inst/CITATION and inst/THIRD_PARTY.md. No DOI is claimed without an assigned archive.
+`split="independent"` requires anchors already absent from the reference.
+`split="holdout"` excludes all anchors together; `split="lopo"` excludes the
+evaluated patient in each fit. These reference splits and development/test
+splitting are separate design choices.
+
+## 3. Choose the flow input
+
+```r
+rna_only <- tall_deconv(bulk_raw_counts, ref,config=list(),out_dir="new_rna_only")
+assisted <- tall_add_flow(rna_only,my_audited_flow,out_dir="new_user_flow")
+enabled <- tall_add_flow(disabled_result,my_audited_flow,
+  config=list(flow_strength=1),out_dir="new_enabled")
+```
+
+Flow fractions are 0--1 with explicit identity, denominator and measurement error.
+Kinds are `point`, `lower`, `interval`, and `unknown`. Omit unmeasured groups or
+mark them unknown. `flow_strength=0` records but does not use observations.
+`tall_add_flow` inherits the parent settings unless overrides are supplied;
+overrides are recorded in `metadata/parent_run.json`. The package does not
+transfer our patients' flow values into user samples.
+
+Keep RNA-only and assisted cohort arms separate. Read RNA composition with
+`tall_extract(result,"composition_rna")`, expression with
+`tall_extract(result,"expression",group)`, and run `tall_qc` and `tall_verify`.
+
+## Installed executable example and guides
+
+```r
+source(system.file("examples","THREE_MODULES_SYNTHETIC.R",package="TALLBMDeconv"))
+```
+
+Run in a fresh writable directory. The installed example covers custom-reference
+loading, development calibration, separate paired assessment and all flow
+switches with synthetic data. Short chains test functionality. An editable
+`USER_THREE_MODULES_TEMPLATE.R` is installed alongside it.
+
+- [Chinese guide](inst/guides/THREE_MODULES_zh.md)
+- [English guide](inst/guides/THREE_MODULES_en.md)
+
+## Runtime and outputs
+
+Supported runtime: Linux/amd64, R 4.5.2, Bioconductor 3.22, BayesPrism 2.2.3.
+Defaults remain 40,000 iterations, 20,000 burn-in, thin 4, two chains with seeds
+123 and 20261110, alpha 1e-8; reference updating is disabled. Inputs are raw
+integer counts covering the modeled genes. Outputs separate RNA contribution,
+cell-scale proxies, group CPM, gene-source attribution, coverage and diagnostics.
+
+GPL-3 code and synthetic examples are separate from controlled reference and
+research data. Load BayesPrism at top level in the supported startup. Known
+upstream native namespace diagnostics remain visible and are not claimed fixed.
+Release acceptance is recorded separately from historical release acceptance.
+This code release does not rerun or publish clinical data.
