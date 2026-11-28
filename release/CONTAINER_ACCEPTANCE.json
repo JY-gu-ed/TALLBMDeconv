@@ -1,12 +1,21 @@
 {
-  "status": "PASS_FRESH_DIGEST_PINNED_CONTAINER",
-  "R": "4.5.2",
-  "Bioconductor": "3.22",
-  "public_package": "0.1.1",
-  "BayesPrism": "2.2.3",
-  "copied_Eddie_R_libraries": false,
-  "base_has_preinstalled_packages": true,
-  "new125_fits": 0,
-  "historical_benchmark_rerun": false,
-  "R_CMD_check_exit": 0
+  "version": "0.1.2",
+  "status": "PASS_ISOLATED_PACKAGE_INSTALL_EXAMPLES_AND_FULL_CHECK",
+  "environment": "pinned Linux R4.5.2 container; new package library; previously locked dependencies mounted read-only",
+  "R_CMD_check": {
+    "errors": 0,
+    "warnings": 0,
+    "notes": 2
+  },
+  "testthat": {
+    "pass": 86,
+    "fail": 0,
+    "condition_warnings": 0,
+    "skip": 1,
+    "native_stack_diagnostic_messages": 4
+  },
+  "full_vignette_build": true,
+  "current_clean_dependency_restore": "pending actual GitHub CI",
+  "patient_data_or_reference_in_code_release": false,
+  "known_upstream_stack_diagnostics_fixed": false
 }

@@ -2,3 +2,6 @@
 *.R text eol=lf
 *.yml text eol=lf
 Dockerfile text eol=lf
+
+# Linux shell entrypoints must remain portable in clones and source archives.
+*.sh text eol=lf

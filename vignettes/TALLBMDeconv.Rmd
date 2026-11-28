@@ -42,6 +42,7 @@ means, and tests patient-specific variation. Overall holdout and LOPO require
 donor aggregates, not cell-level random splitting. Never call an input flow gate
 an independent composition validation.
 
-The full atlas deployment resource and the benchmark73 resource have distinct
-IDs. The former does not inherit the latter's heldout accuracy. See the README
-for installation, permission status, all scales, flow schemas and frozen settings.
+The current default is the separately authorised finalAtlas73_20261128
+resource used for the final 125-patient delivery. Legacy benchmark73 and
+fullAtlas81 remain explicit selections. See REFERENCE_ACCESS.md for resource
+access; examples/USER_BULK_AND_FLOW.R shows the two separate deployment arms.

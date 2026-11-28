@@ -121,18 +121,36 @@ tall_build_reference <- function(scrna, cell_annotations, patient_ids,
 }
 
 #' Load a versioned reference
-#' @param path Reference RDS path; NULL selects the installed default atlas.
-#' @param version default, benchmark73 or fullAtlas81.
+#' @param path Reference RDS path; NULL selects a versioned resource directory or installed atlas.
+#' @param version default or finalAtlas73_20261128 selects the final held-out reference.
+#'   benchmark73 and fullAtlas81 explicitly select legacy resources.
 #' @return A validated tall_reference object.
 #' @export
-tall_load_reference <- function(path = NULL, version = c("default", "benchmark73", "fullAtlas81")) {
+tall_load_reference <- function(path = NULL, version = c("default", "finalAtlas73_20261128", "benchmark73", "fullAtlas81")) {
   version <- match.arg(version)
-  if (is.null(path)) {
-    if (version == "default") version <- "fullAtlas81"
-    path <- system.file("references", paste0(version, ".rds"), package="TALLBMDeconv")
-    if (!nzchar(path)) stop("Default atlas resource not installed. Install the authorised resource bundle, or provide a custom reference RDS")
+  selected <- is.null(path)
+  if (selected) {
+    if (version == "default") version <- "finalAtlas73_20261128"
+    resource_dir <- getOption("TALLBMDeconv.reference_dir", Sys.getenv("TALLBMDECONV_REFERENCE_DIR", ""))
+    if (!is.character(resource_dir) || length(resource_dir) != 1L || is.na(resource_dir)) stop("Invalid reference resource directory")
+    filename <- paste0(version, ".rds")
+    if (nzchar(resource_dir)) path <- file.path(resource_dir, filename)
+    else path <- system.file("references", filename, package="TALLBMDeconv")
+    if (!nzchar(path) || !file.exists(path)) stop("Default atlas resource not installed. Obtain the separately authorised finalAtlas73_20261128 bundle, set TALLBMDECONV_REFERENCE_DIR, or provide a custom reference RDS")
+    if (version == "finalAtlas73_20261128") {
+      manifest <- file.path(dirname(path), "SHA256SUMS.txt")
+      if (!file.exists(manifest)) stop("Final reference resource requires SHA256SUMS.txt")
+      lines <- readLines(manifest, warn=FALSE)
+      hit <- lines[substring(lines, 67L) == filename]
+      if (length(hit) != 1L || !grepl("^[0-9a-f]{64}  ", hit)) stop("Final reference SHA256 entry missing or ambiguous")
+      if (!identical(substring(hit, 1L, 64L), digest::digest(path, file=TRUE, algo="sha256"))) stop("Final reference resource SHA256 mismatch")
+    }
   }
   r <- readRDS(path)
+  if (selected && version == "finalAtlas73_20261128") {
+    if (!identical(r$reference_id, "TALL_ATLAS_FINAL_FIXED_20261128_REF73") || length(r$patients) != 73L || nrow(r$phi) != 22L || ncol(r$phi) != 15976L) stop("Final reference identity or dimensions do not match the frozen profile")
+    if (!"Malignant_total" %in% r$groups$component_id || sum(r$groups$compartment == "malignant") != 1L) stop("Final reference must contain one malignant-total component")
+  }
   if (!is.null(r$donor_resource) && !file.exists(r$donor_resource))
     r$donor_resource <- file.path(dirname(path), basename(r$donor_resource))
   .validate_reference(r)

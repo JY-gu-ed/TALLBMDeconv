@@ -1,0 +1,26 @@
+{
+  "profile": "finalAtlas73_20261128",
+  "reference_id": "TALL_ATLAS_FINAL_FIXED_20261128_REF73",
+  "resource_filename": "finalAtlas73_20261128.rds",
+  "distribution": "separately authorised; not bundled with public code",
+  "reference_components": 22,
+  "model_genes": 15976,
+  "malignant_resolution": "Malignant_total only; no K5/K7 or malignant L1 classes",
+  "parameters": {
+    "iterations": 40000,
+    "burnin": 20000,
+    "thin": 4,
+    "seeds": [
+      123,
+      20261110
+    ],
+    "alpha": 1e-08,
+    "flow_strength": 1
+  },
+  "reference_update": false,
+  "flow_factor": "ncol(reference$phi) * flow_strength; gene count, not component count",
+  "missing_flow": "unknown; same-reference RNA-only inference",
+  "reference_genes": "frozen modeled genes; new input is matched, not reselected",
+  "reference_mean_baseline": "retain as expression comparator; correlation alone is not patient-difference validation",
+  "profile_scope": "technical resource compatibility and configuration only; research results distributed separately"
+}
