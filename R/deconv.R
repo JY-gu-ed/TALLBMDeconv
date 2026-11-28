@@ -94,7 +94,7 @@ tall_deconv <- function(bulk, reference=NULL, flow=NULL, input_type="counts",
   retained <- .cs(bulk[ref$genes, , drop=FALSE]) / input_libraries
   bulk <- as.matrix(bulk[ref$genes, , drop=FALSE]); .check_counts(bulk)
   cfg <- .config(config); fl <- .prepare_flow(flow, ref, colnames(bulk))
-  if(!is.null(fl)&&cfg$flow_strength==0){fl$used<-FALSE;fl$disabled_reason<-'flow_strength_zero'}
+  if(!is.null(fl)&&cfg$flow_strength==0){fl$used<-rep(FALSE,nrow(fl));fl$disabled_reason<-rep('flow_strength_zero',nrow(fl))}
   if (dir.exists(out_dir) || file.exists(out_dir)) stop("Output exists; use a new version directory")
   dir.create(out_dir, recursive=TRUE); out_dir <- normalizePath(out_dir, winslash="/")
   for (d in c("composition", "expression/malignant", "expression/nonmalignant", "gene_source", "quality", "metadata", "fits")) dir.create(file.path(out_dir, d), recursive=TRUE, showWarnings=FALSE)

@@ -2,14 +2,18 @@
 #' @param result A tall_result with retained counts and reference.
 #' @param flow Audited observation table accepted by tall_deconv.
 #' @param out_dir New output directory; existing results are never overwritten.
+#' @param config Optional named overrides of the parent sampler configuration.
+#'   Set flow_strength=1 explicitly to enable observations after a disabled-flow fit.
 #' @return A new tall_result from a genuine constrained fit.
 #' @export
-tall_add_flow <- function(result, flow, out_dir = tempfile("TALL_flow_")) {
+tall_add_flow <- function(result, flow, out_dir = tempfile("TALL_flow_"), config=list()) {
   if (is.character(result)) result <- tall_read_result(result)
   if (is.null(result$bulk) || is.null(result$reference)) stop("Result lacks retained counts/reference needed for refitting")
-  out<-tall_deconv(result$bulk, reference=result$reference, flow=flow, config=result$config, out_dir=out_dir)
+  if(!is.list(config)||anyDuplicated(names(config))||(length(config)&&(is.null(names(config))||any(!nzchar(names(config))))))stop("config overrides must be a uniquely named list")
+  actual_config <- .config(utils::modifyList(result$config, config))
+  out<-tall_deconv(result$bulk, reference=result$reference, flow=flow, config=actual_config, out_dir=out_dir)
   p<-file.path(out$path,"metadata/parent_run.json")
-  jsonlite::write_json(list(parent_result=result$path,refitted_input="retained_modeled_raw_counts",parent_reference_id=result$reference$reference_id,
+  jsonlite::write_json(list(parent_result=result$path,refitted_input="retained_modeled_raw_counts",parent_reference_id=result$reference$reference_id,config_overrides=config,effective_config=actual_config,
     parent_input_libraries=data.frame(sample_id=result$samples,raw_library_size=if(is.null(result$input_libraries))colSums(result$bulk)else result$input_libraries)),p,auto_unbox=TRUE,pretty=TRUE)
   cat(paste0(digest::digest(p,file=TRUE,algo="sha256"),"  metadata/parent_run.json\n"),file=file.path(out$path,"SHA256SUMS.txt"),append=TRUE)
   out

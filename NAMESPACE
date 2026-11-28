@@ -2,6 +2,7 @@
 
 export(tall_add_flow)
 export(tall_benchmark)
+export(tall_calibrate)
 export(tall_build_reference)
 export(tall_deconv)
 export(tall_extract)

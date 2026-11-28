@@ -1,3 +1,11 @@
+# TALLBMDeconv 0.1.3
+
+* Organise reference, paired assessment/calibration and optional user flow into three modules.
+* Add user-declared configuration comparison with common-patient expression errors and explicit user selection.
+* Allow explicit sampler overrides in tall_add_flow; parent settings remain the default.
+* Install executable synthetic examples and Chinese/English guides.
+* Numerical kernels, default reference and published v0.1.2 remain unchanged.
+
 # TALLBMDeconv 0.1.2
 
 * Align the default resource selection with finalAtlas73_20261128; retain explicit

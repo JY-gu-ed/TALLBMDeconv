@@ -1,7 +1,7 @@
 Package: TALLBMDeconv
 Type: Package
 Title: Atlas-Guided Deconvolution of Paediatric T-ALL Bone Marrow
-Version: 0.1.2
+Version: 0.1.3
 Authors@R: person("Jiayue", "Gu", email = "jiayue.gu@ed.ac.uk", role = c("aut", "cre"))
 Description: Versioned single-cell reference management, fixed-reference
     BayesPrism initial read allocation, optional typed flow observations,
