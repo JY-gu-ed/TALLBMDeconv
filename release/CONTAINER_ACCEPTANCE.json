@@ -1,6 +1,21 @@
 {
   "version": "0.1.2",
-  "status": "PENDING_CURRENT_CI",
-  "historical_acceptance": "V0_1_1_CONTAINER_ACCEPTANCE.json",
-  "new_version_pass_not_claimed": true
+  "status": "PASS_ISOLATED_PACKAGE_INSTALL_EXAMPLES_AND_FULL_CHECK",
+  "environment": "pinned Linux R4.5.2 container; new package library; previously locked dependencies mounted read-only",
+  "R_CMD_check": {
+    "errors": 0,
+    "warnings": 0,
+    "notes": 2
+  },
+  "testthat": {
+    "pass": 86,
+    "fail": 0,
+    "condition_warnings": 0,
+    "skip": 1,
+    "native_stack_diagnostic_messages": 4
+  },
+  "full_vignette_build": true,
+  "current_clean_dependency_restore": "pending actual GitHub CI",
+  "patient_data_or_reference_in_code_release": false,
+  "known_upstream_stack_diagnostics_fixed": false
 }

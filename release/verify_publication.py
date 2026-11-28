@@ -10,9 +10,9 @@ with tarfile.open(root/'dist/TALLBMDeconv_0.1.2.tar.gz') as t:
  for m in t.getmembers():
   if m.isfile():
    rel=Path(m.name).relative_to('TALLBMDeconv')
-   assert not str(rel).startswith(('release/','dist/','.git/')),m.name
+   assert not rel.as_posix().startswith(('release/','dist/','.git/')),m.name
    if rel.suffix.lower() in {'.rds','.rda','.rdata','.fcs','.xlsx','.h5','.h5ad','.npz'}:
-    assert str(rel)=='build/vignette.rds',m.name
+    assert rel.as_posix()=='build/vignette.rds',m.name
    elif (root/rel).is_file():
-    if str(rel)!='DESCRIPTION':assert t.extractfile(m).read()==(root/rel).read_bytes(),m.name
+    if rel.as_posix()!='DESCRIPTION':assert t.extractfile(m).read()==(root/rel).read_bytes(),m.name
 print('PASS_CODE_ONLY_SOURCE_AND_ARCHIVE_ALIGNMENT')
